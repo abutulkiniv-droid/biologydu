@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 246 250 247;
+  --surface: 255 255 255;
+  --elevated: 238 246 241;
+  --ink: 15 38 29;
+  --muted: 88 108 98;
+  --line: 220 234 226;
+  --brand: 15 107 74;
+  --brand-strong: 8 78 53;
+  --brand-soft: 226 244 235;
+  --brand-ink: 255 255 255;
+  --accent: 143 209 176;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+.dark {
+  --canvas: 5 17 12;
+  --surface: 9 27 20;
+  --elevated: 12 37 27;
+  --ink: 232 244 237;
+  --muted: 145 169 157;
+  --line: 26 55 42;
+  --brand: 62 207 142;
+  --brand-strong: 42 181 120;
+  --brand-soft: 14 46 34;
+  --brand-ink: 5 18 13;
+  --accent: 116 196 158;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--brand) / 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--brand) / 0.7);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+
+  .surface-card {
+    @apply rounded-3xl border border-line/80 bg-surface shadow-card;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-brand;
+  }
+
+  .prose-reading p {
+    @apply text-[15.5px] leading-[1.85] text-ink/90 sm:text-base;
+  }
+
+  .prose-reading p + p {
+    @apply mt-4;
+  }
+
+  .grid-noise {
+    background-image: radial-gradient(rgb(var(--brand) / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .hero-glow {
+    background:
+      radial-gradient(60% 60% at 20% 20%, rgb(var(--accent) / 0.28), transparent 70%),
+      radial-gradient(50% 50% at 85% 10%, rgb(var(--brand) / 0.16), transparent 70%),
+      radial-gradient(50% 55% at 70% 90%, rgb(var(--accent) / 0.18), transparent 75%);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Native form controls inherit theme colours */
+select,
+option,
+input,
+textarea,
+button {
+  color-scheme: light;
+}
+
+.dark select,
+.dark option,
+.dark input,
+.dark textarea,
+.dark button {
+  color-scheme: dark;
+}
